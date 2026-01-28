@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VR Classroom</title>
+    <script src="https://aframe.io/releases/1.4.0/aframe.min.js"></script>
+    <script>
+        AFRAME.registerComponent('classroom-setup', {
+            init: function() {
+                const container = document.querySelector('#student-area');
+                const rows = 4, cols = 4, deskSpacingX = 2.2, deskSpacingZ = 2.5, startZ = 4;
+                for (let row = 0; row < rows; row++) {
+                    for (let col = 0; col < cols; col++) {
+                        const x = (col - 1.5) * deskSpacingX, z = startZ - (row * deskSpacingZ);
+                        this.createStudentStation(container, x, z);
+                    }
+                }
+            },
+            createStudentStation: function(container, x, z) {
+                const desk = document.createElement('a-box');
+                desk.setAttribute('position', x + ' 0.4 ' + z);
+                desk.setAttribute('width', '1.2'); desk.setAttribute('height', '0.8'); desk.setAttribute('depth', '0.7'); desk.setAttribute('color', '#8B4513');
+                container.appendChild(desk);
+                const chair = document.createElement('a-box');
+                chair.setAttribute('position', x + ' 0.25 ' + (z + 0.6));
+                chair.setAttribute('width', '0.5'); chair.setAttribute('height', '0.5'); chair.setAttribute('depth', '0.5'); chair.setAttribute('color', '#4169E1');
+                container.appendChild(chair);
+                const chairBack = document.createElement('a-plane');
+                chairBack.setAttribute('position', x + ' 0.6 ' + (z + 0.85));
+                chairBack.setAttribute('width', '0.5'); chairBack.setAttribute('height', '0.5'); chairBack.setAttribute('color', '#4169E1');
+                container.appendChild(chairBack);
+                
+                // Create student character
+                this.createStudent(container, x, z + 0.6);
+            },
+            createStudent: function(container, x, z) {
+                // Random colors for variety
+                const skinTones = ['#FFD7B5', '#F1C27D', '#E0AC69', '#C68642', '#8D5524', '#5C4033'];
+                const shirtColors = ['#FF6B6B', '#4ECDC4', '#45B7D1', '#FFA07A', '#98D8C8', '#F7DC6F', '#BB8FCE'];
+                const skinColor = skinTones[Math.floor(Math.random() * skinTones.length)];
+                const shirtColor = shirtColors[Math.floor(Math.random() * shirtColors.length)];
+                
+                // Head
+                const head = document.createElement('a-sphere');
+                head.setAttribute('position', x + ' 1.15 ' + z);
+                head.setAttribute('radius', '0.12');
+                head.setAttribute('color', skinColor);
+                container.appendChild(head);
+                
+                // Body (torso)
+                const body = document.createElement('a-box');
+                body.setAttribute('position', x + ' 0.8 ' + z);
+                body.setAttribute('width', '0.25');
+                body.setAttribute('height', '0.35');
+                body.setAttribute('depth', '0.18');
+                body.setAttribute('color', shirtColor);
+                container.appendChild(body);
+                
+                // Arms
+                const leftArm = document.createElement('a-cylinder');
+                leftArm.setAttribute('position', (x - 0.15) + ' 0.8 ' + z);
+                leftArm.setAttribute('radius', '0.04');
+                leftArm.setAttribute('height', '0.3');
+                leftArm.setAttribute('color', shirtColor);
+                container.appendChild(leftArm);
+                
+                const rightArm = document.createElement('a-cylinder');
+                rightArm.setAttribute('position', (x + 0.15) + ' 0.8 ' + z);
+                rightArm.setAttribute('radius', '0.04');
+                rightArm.setAttribute('height', '0.3');
+                rightArm.setAttribute('color', shirtColor);
+                container.appendChild(rightArm);
+                
+                // Legs (sitting position)
+                const leftLeg = document.createElement('a-box');
+                leftLeg.setAttribute('position', (x - 0.08) + ' 0.55 ' + (z + 0.1));
+                leftLeg.setAttribute('width', '0.08');
+                leftLeg.setAttribute('height', '0.25');
+                leftLeg.setAttribute('depth', '0.08');
+                leftLeg.setAttribute('color', '#2C3E50');
+                container.appendChild(leftLeg);
+                
+                const rightLeg = document.createElement('a-box');
+                rightLeg.setAttribute('position', (x + 0.08) + ' 0.55 ' + (z + 0.1));
+                rightLeg.setAttribute('width', '0.08');
+                rightLeg.setAttribute('height', '0.25');
+                rightLeg.setAttribute('depth', '0.08');
+                rightLeg.setAttribute('color', '#2C3E50');
+                container.appendChild(rightLeg);
+            }
+        });
+    </script>
+</head>
+<body>
+    <a-scene stats background="color: #87CEEB">
+        <a-assets></a-assets>
+        <a-entity id="room">
+            <a-plane position="0 0 0" rotation="-90 0 0" width="10" height="15" color="#D2B48C"></a-plane>
+            <a-box position="0 2.5 -7.5" width="10" height="5" depth="0.2" color="#F5F5DC"></a-box>
+            <a-box position="-5 2.5 0" width="0.2" height="5" depth="15" color="#F5F5DC"></a-box>
+            <a-box position="5 2.5 5" width="0.2" height="5" depth="5" color="#F5F5DC"></a-box>
+            <a-box position="5 2.5 -5" width="0.2" height="5" depth="5" color="#F5F5DC"></a-box>
+            <a-plane position="4.95 2.5 1.5" width="2" height="3" rotation="0 -90 0" color="#87CEEB" opacity="0.3" transparent="true"></a-plane>
+            <a-plane position="4.95 2.5 -1.5" width="2" height="3" rotation="0 -90 0" color="#87CEEB" opacity="0.3" transparent="true"></a-plane>
+            <a-box position="-3 2.5 7.5" width="4" height="5" depth="0.2" color="#F5F5DC"></a-box>
+            <a-box position="3 2.5 7.5" width="4" height="5" depth="0.2" color="#F5F5DC"></a-box>
+            <a-box position="0 4 7.5" width="2" height="1" depth="0.2" color="#F5F5DC"></a-box>
+            <a-box position="0 2 7.45" width="1.8" height="4" depth="0.1" color="#654321"></a-box>
+            <a-plane position="0 5 0" rotation="90 0 0" width="10" height="15" color="#FFFFFF"></a-plane>
+        </a-entity>
+        <a-entity id="teacher-area">
+            <a-box position="0 0.4 -6" width="2" height="0.8" depth="1" color="#654321"></a-box>
+            <a-box position="0 2.5 -7.3" width="3.5" height="2" depth="0.05" color="#FFFFFF"></a-box>
+            <a-box position="0 2.5 -7.32" width="3.6" height="2.1" depth="0.03" color="#333"></a-box>
+        </a-entity>
+        <a-entity id="student-area" classroom-setup></a-entity>
+        <a-light type="ambient" color="#BBB" intensity="0.6"></a-light>
+        <a-light type="directional" color="#FFF" intensity="0.8" position="5 5 5"></a-light>
+        <a-light type="point" color="#FFF" intensity="0.4" position="0 4 0"></a-light>
+        <a-entity id="rig" position="0 1.6 -6.5" rotation="0 180 0">
+            <a-entity camera look-controls wasd-controls="acceleration: 65"></a-entity>
+        </a-entity>
+        <a-circle position="0 3.5 -7.2" radius="0.3" color="#333"></a-circle>
+    </a-scene>
+</body>
+</html>
